@@ -12,13 +12,159 @@ let prefs={}
 try{prefs=JSON.parse(localStorage.getItem('codebot95-v1'))||{}}catch{}
 prefs.won??=[];prefs.drafts??={};prefs.sound??=true
 prefs.langs??={}
+
+const english={
+ "CodeBot 95 | مغامرة البرمجة": "CodeBot 95 | Coding Adventure",
+ "أدوات اللعبة": "Game tools",
+ "المراحل": "Levels",
+ "كيف تلعب؟": "How to play",
+ "الإعدادات": "Settings",
+ "خروج": "Exit",
+ "كتم الصوت": "Mute",
+ "تشغيل الصوت": "Unmute",
+ "ملء الشاشة": "Full screen",
+ "إنهاء ملء الشاشة": "Exit full screen",
+ "عالم اللعبة": "Game world",
+ "جزيرة الروبوت ثلاثية الأبعاد. اسحب لتدوير المشهد": "3D robot island. Drag to rotate",
+ "المرحلة": "Level",
+ "تصغير الجزيرة": "Zoom out",
+ "تكبير الجزيرة": "Zoom in",
+ "تدوير المشهد لليسار": "Rotate left",
+ "تدوير المشهد لليمين": "Rotate right",
+ "الكاميرا الأصلية": "Reset camera",
+ "تلميح": "Hint",
+ "إغلاق": "Close",
+ "إغلاق التنبيه": "Dismiss",
+ "محرّر الكود": "Code editor",
+ "لغة البرمجة": "Programming language",
+ "تصغير المحرّر": "Minimize editor",
+ "تكبير المحرّر": "Maximize editor",
+ "استعادة المحرّر": "Restore editor",
+ "اكتب أوامر الروبوت هنا": "Write robot commands here",
+ "الأوامر": "Commands",
+ "كرّر آخر أمر": "Repeat last command",
+ "تراجع": "Undo",
+ "مسح الكود": "Clear code",
+ "تقدّم": "Move",
+ "اقفز": "Jump",
+ "استدر يمينًا": "Turn right",
+ "استدر يسارًا": "Turn left",
+ "شغّل الكود": "Run code",
+ "أعد الروبوت للبداية": "Reset robot",
+ "إيقاف": "Stop",
+ "المتصفّح لا يدعم ملء الشاشة هنا.": "Full screen is unavailable here.",
+ "وصلت للحد الأقصى لطول الكود.": "Code length limit reached.",
+ "اجمع العملات ووصّل الروبوت إلى العلم": "Collect the coins and guide the robot to the flag",
+ "اقفز فوق الفجوات واجمع العملات قبل الوصول إلى العلم": "Jump over gaps and collect all coins before reaching the flag",
+ "اجمع كل العملات ثم توجّه إلى العلم": "Collect all coins, then reach the flag",
+ "أضف أمرًا من الأزرار أو اكتب الكود أولًا.": "Type a command or use the buttons first.",
+ "بقيت عملات في الطريق. تأكّد أن قفزاتك لا تتخطّاها.": "You missed some coins. Check your jumps.",
+ "انتهى الكود قبل العلم. أضف أوامر أخرى ثم شغّله من البداية.": "Your code ended before the flag. Add more commands and run again.",
+ "الجزيرة الخضراء": "Green Island",
+ "غابة الخريف": "Autumn Forest",
+ "جزر الثلج": "Snow Islands",
+ "تقدّم خطوتين": "Move two steps",
+ "اقفز فوق خانة": "Jump over one tile",
+ "اجمع العملات على الطريق الرملي ثم توجّه إلى العلم. اليمين واليسار حسب اتجاه الروبوت. كل تشغيل يبدأ من البداية.": "Collect the coins on the sandy path and reach the flag. Turns follow the robot’s direction. Each run starts at the beginning.",
+ "أوامر الروبوت بلغة": "Robot commands in",
+ "اكتب أمرًا في كل سطر أو اختره من الأزرار. زر ×2 يكرّر الأمر الأخير. يمكنك تعديل عدد المرّات داخل الحلقة.": "Write one command per line or use the buttons. ×2 repeats the last command. Edit the loop count to change the number of repetitions.",
+ "غيّر اللغة من شريط المحرّر لتحويل الأوامر. تدعم اللعبة أوامر الروبوت وحلقات التكرار فقط.": "Switch programming languages in the editor to convert your code. Only robot commands and loops are supported.",
+ "اسحب للتدوير واستخدم + للتقريب وتتبع الروبوت. زر المكعّب يعيد المشهد الكامل.": "Drag to rotate. Use + to follow the robot and the cube to restore the full view.",
+ "فهمت": "Got it",
+ "العودة إلى اللعبة": "Back to game",
+ "تقدّم على الطريق الرملي.": "Move along the sandy path.",
+ "استدر إلى يسار الروبوت.": "Turn to the robot’s left.",
+ "استدر إلى يمين الروبوت.": "Turn to the robot’s right.",
+ "اقفز فوق الفجوة إلى الخانة التالية.": "Jump across the gap to the next tile.",
+ "الكود جاهز. شغّله وشاهد الروبوت يصل إلى العلم.": "Ready! Run your code to reach the flag.",
+ "راجع المسافة البادئة داخل حلقة التكرار.": "Check indentation inside the loop.",
+ "قوس إغلاق زائد.": "Extra closing brace.",
+ "اختر عدد تكرارات من 1 إلى 20.": "Use 1 to 20 repetitions.",
+ "الحد الأقصى أربع حلقات متداخلة.": "Use up to four nested loops.",
+ "ضع فاصلة منقوطة (;) بعد الأمر.": "End the command with a semicolon (;).",
+ "راجع صيغة الأمر أو اختره من الأزرار.": "Check the command syntax or use the buttons.",
+ "اترك قوسَي هذا الأمر فارغين.": "Leave the parentheses empty for this command.",
+ "اختر عدد خطوات من 1 إلى 20.": "Choose 1 to 20 steps.",
+ "أغلق حلقة التكرار بقوس } في سطر مستقل.": "Close the loop with } on a separate line.",
+ "ضع أوامر داخل الحلقة. في Python اترك مسافة بادئة.": "Add commands inside the loop. Indent them in Python.",
+ "الحد الأقصى 200 حركة في المحاولة.": "Each run allows up to 200 moves.",
+ "أضف أمرًا أولًا لتكراره.": "Add a command to repeat first.",
+ "جزيرة البداية": "Starter Island",
+ "أول قفزة": "First Jump",
+ "المنعطف": "The Bend",
+ "الجسر المكسور": "Broken Bridge",
+ "السلالم": "Stairs",
+ "العبور": "The Crossing",
+ "الطريق المتعرّج": "Winding Road",
+ "رحلة العودة": "Return Trip",
+ "درج الخريف": "Autumn Steps",
+ "جسر القيقب": "Maple Bridge",
+ "وادي السنجاب": "Squirrel Valley",
+ "الوديان المتوازية": "Parallel Valleys",
+ "الدروب المتقاطعة": "Crossroads",
+ "دوّامة الأوراق": "Leaf Spiral",
+ "أغصان ملتفّة": "Twisted Branches",
+ "قمة الغابة": "Forest Peak",
+ "درج الجليد": "Ice Steps",
+ "الانزلاق الكبير": "The Big Slide",
+ "نهر متجمّد": "Frozen River",
+ "نفق الرياح": "Wind Tunnel",
+ "الجسور الأربعة": "Four Bridges",
+ "صعود القمة": "Summit Climb",
+ "بوابة الشمال": "Northern Gate"
+}
+const en=()=>prefs.ui==='en'
+const t=s=>en()?(english[s]||s):s
+const originalText=new WeakMap()
+function translate(root){
+ const tree=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
+ while(tree.nextNode()){
+  const node=tree.currentNode
+  if(originalText.has(node))node.data=originalText.get(node)
+  const key=node.data.trim()
+  if(Object.hasOwn(english,key)){
+   originalText.set(node,node.data)
+   node.data=node.data.replace(key,t(key))
+  }
+ }
+ for(const el of root.querySelectorAll('[title],[aria-label]')){
+  for(const attr of ['title','aria-label']){
+   const node=el.getAttributeNode(attr)
+   if(!node)continue
+   if(!originalText.has(node))originalText.set(node,node.value)
+   node.value=t(originalText.get(node))
+  }
+ }
+}
+function renderLocale(){
+ document.documentElement.lang=en()?'en':'ar'
+ document.documentElement.dir=en()?'ltr':'rtl'
+ document.title=t('CodeBot 95 | مغامرة البرمجة')
+ translate($('.toolbar'));translate($('main'));translate($('#close').parentElement)
+ for(const b of document.querySelectorAll('nav .menu'))b.title=b.textContent.trim()
+}
+renderLocale()
+prefs.won=[...new Set(Array.isArray(prefs.won)?prefs.won:[])].filter(n=>Number.isInteger(n)&&n>=0&&n<total)
+function frontier(){
+ let n=0
+ while(n<total&&prefs.won.includes(n))n++
+ return n
+}
+function available(n){return Number.isInteger(n)&&n>=0&&n<total&&n<=frontier()}
+let exited=false,saved=false
+function errorText(s){
+ if(!en())return s
+ const match=s.match(/^السطر (\d+) — (.*)$/)
+ return match?'Line '+match[1]+' — '+t(match[2]):t(s)
+}
+
 let lang=Object.hasOwn(languageNames,prefs.lang)?prefs.lang:'bot'
 function updateLanguage(){
  $('#lang').value=lang;$('#fileName').textContent='main.'+lang
  for(const btn of buttons)btn.title=command(btn.dataset.cmd==='move(1)'?'F':btn.dataset.cmd==='turnRight()'?'R':btn.dataset.cmd==='turnLeft()'?'L':'J',1,lang)
  prefs.lang=lang;save()
 }
-function save(){try{localStorage.setItem('codebot95-v1',JSON.stringify(prefs))}catch{}}
+function save(){try{localStorage.setItem('codebot95-v1',JSON.stringify(prefs));saved=true}catch{saved=false}}
 let audio
 function tone(notes,type='square',vol=.03){
  if(!prefs.sound)return
@@ -36,7 +182,7 @@ function tone(notes,type='square',vol=.03){
 }
 function soundIcon(){
  $('#sound i').innerHTML=icon(prefs.sound?'sound':'mute')
- $('#sound').title=prefs.sound?'كتم الصوت':'تشغيل الصوت'
+ $('#sound').title=t(prefs.sound?'كتم الصوت':'تشغيل الصوت')
  $('#sound').setAttribute('aria-label',$('#sound').title)
 }
 soundIcon()
@@ -45,16 +191,17 @@ $('#full').onclick=async()=>{
  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
  catch{notify('المتصفّح لا يدعم ملء الشاشة هنا.')}
 }
-document.onfullscreenchange=()=>{$('#full').title=document.fullscreenElement?'إنهاء ملء الشاشة':'ملء الشاشة';$('#full').setAttribute('aria-label',$('#full').title)}
+document.onfullscreenchange=()=>{$('#full').title=t(document.fullscreenElement?'إنهاء ملء الشاشة':'ملء الشاشة');$('#full').setAttribute('aria-label',$('#full').title)}
 if(!document.fullscreenEnabled)$('#full').hidden=true
 let index=0,level,got=new Set(),running=false,highlight=-1,bad=-1,gen=0,history=[],before='',currentLine=0
 const id=n=>String(n+1).padStart(2,'0')
 const startCode='move(2)\nturnLeft()\nmove(3)\n'
-const close=()=>popup.close()
+const close=()=>{if(!exited)popup.close()}
+popup.oncancel=e=>{if(exited)e.preventDefault()}
 function show(title,html,which){
- $('#modalTitle').textContent=title
+ $('#modalTitle').textContent=t(title)
  popup.querySelector('.titlebar i').innerHTML=icon(which||'terminal')
- body.innerHTML=html
+ body.innerHTML=html;translate(body);body.scrollTop=0;popup.scrollTop=0
  if(!popup.open)popup.showModal()
  body.querySelectorAll('.ok').forEach(el=>el.onclick=close)
 }
@@ -66,7 +213,7 @@ popup.addEventListener('click',e=>{
 })
 function notify(str){
  msg.hidden=!str
- msg.firstElementChild.textContent=str
+ msg.firstElementChild.textContent=errorText(str)
 }
 $('#message button').onclick=()=>notify('')
 function sync(){paint.style.transform='translate('+(-code.scrollLeft)+'px,'+(-code.scrollTop)+'px)'}
@@ -131,7 +278,7 @@ $('#clear').onclick=()=>change('')
 $('#lang').onchange=()=>{
  const next=$('#lang').value,result=convert(code.value,lang,next)
  if(result.error){
-  $('#lang').value=lang;fail('صحّح الكود قبل تحويل اللغة. '+result.error,result.line);return
+  $('#lang').value=lang;fail((en()?'Fix your code before converting. ':'صحّح الكود قبل تحويل اللغة. ')+errorText(result.error),result.line);return
  }
  lang=next;updateLanguage();history=[];change(result.text,true)
  tone([[620,.09],[790,.12]],'triangle')
@@ -163,7 +310,7 @@ function lock(b){
  running=b;code.readOnly=b;$('#lang').disabled=b;$('#repeat').disabled=b
  buttons.forEach(btn=>btn.disabled=b)
  $('#run').classList.toggle('running',b)
- $('#run span').textContent=b?'إيقاف':'شغّل الكود'
+ $('#run span').textContent=t(b?'إيقاف':'شغّل الكود')
  $('#run i').innerHTML=icon(b?'stop':'play')
  highlight=-1;redraw()
 }
@@ -171,11 +318,18 @@ function reset(){
  gen++;notify('');bad=-1;got.clear();tally();world.reset();lock(false)
 }
 function load(n){
+ if(!available(n))return
  index=n;level=puzzle(n);prefs.index=n;save()
  world.load(level,n)
  zoomState(1)
  $('#number').textContent=id(n)
- $('#task').textContent=n===0?'اجمع العملات ووصّل الروبوت إلى العلم':level.gaps.length?'اقفز فوق الفجوات واجمع العملات قبل الوصول إلى العلم':'اجمع كل العملات ثم توجّه إلى العلم'
+ renderTask();restoreDraft(n)
+}
+function renderTask(){
+ const n=index
+ $('#task').textContent=t(n===0?'اجمع العملات ووصّل الروبوت إلى العلم':level.gaps.length?'اقفز فوق الفجوات واجمع العملات قبل الوصول إلى العلم':'اجمع كل العملات ثم توجّه إلى العلم')
+}
+function restoreDraft(n){
  let draft=prefs.drafts[n]??(n===0?startCode:''),original=prefs.langs[n]||'bot'
  if(original!==lang){
   const result=convert(draft,original,lang)
@@ -190,14 +344,19 @@ function load(n){
 function win(){
  world.victory();tone([[523,.12],[659,.14],[784,.14],[1047,.38],[784,.13],[1047,.47]])
  if(!prefs.won.includes(index))prefs.won.push(index)
+ const all=frontier()===total,session=gen
+ const next=index+1<total?index+1:0
+ prefs.index=all?index:frontier()
  save()
- const all=prefs.won.length===total,session=gen
  setTimeout(()=>{
-  if(session!==gen)return
-  const next=all?(index+1)%total:Array.from({length:total},(_,i)=>(index+i+1)%total).find(n=>!prefs.won.includes(n))
-  show('تمّت المهمة','<div class="win"><i>'+icon('flag')+'</i><h2>'+(all?'أنهيت كل المراحل!':'أحسنت! أنهيت المرحلة '+id(index))+'</h2><p>جمعت '+got.size+' من '+level.coins.length+' عملات ووصلت إلى العلم.</p><div class="actions"><button class="green" id="next">'+(all?'العب من جديد':'المرحلة التالية')+'</button><button id="retry">إعادة المرحلة</button></div></div>','flag')
-  $('#next').onclick=()=>{close();load(all?0:next)}
-  $('#retry').onclick=()=>{close();reset()}
+  if(session!==gen||popup.open)return
+  const last=index===total-1
+  const title=last?(en()?'All levels complete!':'أنهيت كل المراحل!'):(en()?'Level '+id(index)+' complete!':'أحسنت! أنهيت المرحلة '+id(index))
+  const info=en()?'You collected all '+got.size+' coins and reached the flag.':'جمعت كل العملات ووصلت إلى العلم.'
+  const label=last?(en()?'Play again':'العب من جديد'):(en()?'Next level':'المرحلة التالية')
+  show(en()?'Mission complete':'تمّت المهمة','<div class="win"><i>'+icon('flag')+'</i><h2>'+title+'</h2><p>'+info+'</p><p class="saveNote">'+saveNote()+'</p><div class="actions"><button class="green" id="next">'+label+'</button><button id="retry">'+(en()?'Retry':'إعادة المرحلة')+'</button></div></div>','flag')
+  $('#next').onclick=()=>{close();load(next)}
+  $('#retry').onclick=()=>{close();load(index)}
  },650)
 }
 function fail(str,line){
@@ -218,6 +377,7 @@ async function run(){
   const to=advance(pos,kind,level)
   if(!to){
    const gap=kind==='F'&&advance(pos,'J',level)
+   if(en())return fail('Line '+(line+1)+(gap?' — Jump across the gap.':' — Off the path. Check direction and distance.'),line)
    return fail('السطر '+(line+1)+(gap?' أمامك فجوة. استخدم أمر القفز.':' يخرج عن الطريق. راجع الاتجاه وعدد الخطوات.'),line)
   }
   if(kind==='J')tone([[340,.085],[528,.09],[740,.12]])
@@ -253,7 +413,7 @@ function size(mode){
  editor.className='window'+(mode&&!previous.includes(mode)?' '+mode:'')
  const small=editor.classList.contains('small'),big=editor.classList.contains('big')
  for(const [selector,title] of [['#small',small?'استعادة المحرّر':'تصغير المحرّر'],['#big',big?'استعادة المحرّر':'تكبير المحرّر']]){
-  $(selector).title=title;$(selector).setAttribute('aria-label',title)
+  $(selector).title=t(title);$(selector).setAttribute('aria-label',t(title))
  }
  $('#small i').innerHTML=icon(small?'max':'mini')
  $('#big i').innerHTML=icon(big?'mini':'max')
@@ -269,17 +429,20 @@ document.onkeydown=e=>{
  }
 }
 $('#levels').onclick=()=>{
- let html='<p>أنهيت '+prefs.won.length+' من '+total+' مرحلة</p>'
+ const count=frontier()
+ let html='<p>'+(en()?count+' of '+total+' levels complete':'أنهيت '+count+' من '+total+' مرحلة')+'</p>'
  const zones=['الجزيرة الخضراء','غابة الخريف','جزر الثلج']
  for(let zone=0;zone<zones.length;zone++){
   html+='<h3>'+zones[zone]+'</h3><div class="levelgrid">'
   for(let i=zone*8;i<zone*8+8;i++){
-   const won=prefs.won.includes(i),name=puzzle(i).name
-   html+='<button class="'+(i===index?'here':'')+'" title="'+name+'" data-id="'+i+'" aria-label="المرحلة '+(i+1)+' '+name+(won?'، مكتملة':'')+'"><i>'+icon(won?'coin':'flag')+'</i>'+id(i)+'</button>'
+   const locked=!available(i),won=i<count,name=t(puzzle(i).name)
+   const state=locked?(en()?'Locked':'مقفلة'):won?(en()?'Completed':'مكتملة'):(en()?'Open':'مفتوحة')
+   const label=(en()?'Level ':'المرحلة ')+id(i)+' · '+name+' · '+state
+   html+='<button class="'+(i===index?'here':'')+'" title="'+label+'" data-id="'+i+'" aria-label="'+label+'" '+(locked?'disabled':'')+'><i>'+icon(won?'coin':'flag')+'</i>'+id(i)+'</button>'
   }
   html+='</div>'
  }
- show('المراحل',html+'<button class="ok">إغلاق</button>','map')
+ show('المراحل',html,'map')
  body.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{close();load(Number(b.dataset.id))})
 }
 $('#help').onclick=()=>{
@@ -299,8 +462,33 @@ $('#hint').onclick=()=>{
  let shown=n+1
  while(action==='F'&&level.plan[shown]==='F')shown++
  const sample=convert(codeFor(level.plan.slice(0,shown)).join('\n'),'bot',lang).text
- let hint=parsed.error||(!action?"الكود جاهز. شغّله وشاهد الروبوت يصل إلى العلم.":(n<steps.length?'راجع السطر '+(steps[n].line+1)+'. ':'')+instructions[action])
- show('تلميح للمرحلة '+id(index),'<p>'+hint+'</p><code class="sample"></code><button class="ok">العودة إلى اللعبة</button>','bulb')
+ let hint=errorText(parsed.error)||(!action?"الكود جاهز. شغّله وشاهد الروبوت يصل إلى العلم.":(n<steps.length?(en()?'Check line ':'راجع السطر ')+(steps[n].line+1)+'. ':'')+t(instructions[action]))
+ show((en()?'Hint for level ':'تلميح للمرحلة ')+id(index),'<p>'+hint+'</p><code class="sample"></code><button class="ok">العودة إلى اللعبة</button>','bulb')
  const hintBox=body.querySelector('.sample');hintBox.textContent=sample;hintBox.scrollTop=hintBox.scrollHeight
 }
-load(Math.min(total-1,Math.max(0,Number(prefs.index)||0)))
+function saveNote(){
+ return saved?(en()?'Progress saved in this browser.':'تم حفظ تقدّمك في هذا المتصفح.'):(en()?'Saving unavailable. Progress will be lost when you close this page.':'تعذّر الحفظ. ستفقد تقدّمك عند إغلاق الصفحة.')
+}
+$('#settings').onclick=()=>{
+ save()
+ show('الإعدادات','<h2>'+(en()?'Interface language':'لغة الواجهة')+'</h2><div class="actions"><button lang="ar" data-ui="ar" aria-pressed="'+!en()+'">العربية</button><button lang="en" data-ui="en" aria-pressed="'+en()+'">English</button></div><p class="saveNote">'+saveNote()+'</p><div class="actions"><button id="exit"><i>'+icon('exit')+'</i>خروج</button></div>','settings')
+ $('#exit').onclick=exitGame
+ for(const b of body.querySelectorAll('[data-ui]'))b.onclick=()=>{
+  if(b.dataset.ui===(prefs.ui||'ar'))return close()
+  prefs.ui=b.dataset.ui;save()
+  renderLocale();soundIcon();document.onfullscreenchange()
+  size('');notify('');renderTask()
+  $('#run span').textContent=t(running?'إيقاف':'شغّل الكود')
+  $('#settings').onclick()
+ }
+}
+function exitGame(){
+ reset();save()
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+ exited=true;$('#close').hidden=true
+ show('CodeBot 95','<div class="welcome"><img alt=""><h2>CodeBot 95</h2><p>'+saveNote()+'</p><button class="green ok" id="resume">'+(en()?'Continue · Level ':'متابعة · المرحلة ')+id(prefs.index)+'</button></div>','exit')
+ $('.welcome img').src=$('.wordmark img').src
+ $('#resume').focus()
+ $('#resume').onclick=()=>{exited=false;$('#close').hidden=false;close();load(prefs.index)}
+}
+load(available(prefs.index)?prefs.index:Math.min(total-1,frontier()))

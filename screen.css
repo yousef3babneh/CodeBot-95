@@ -173,7 +173,6 @@ dialog::backdrop{background:#09205068}
 #modalBody .example code{font-size:.89rem}
 #modalBody .example{font-size:1rem}
 #modalBody:has(.levelgrid){padding:13px 15px}
-#modalBody:has(.levelgrid) .ok{margin-top:10px}
 #modalBody .sample{text-align:left}
 @media(min-width:981px) and (min-height:701px){
  :root{--hud:clamp(18px,2.95vh,54px)}
@@ -228,3 +227,21 @@ dialog::backdrop{background:#09205068}
  .lang select{height:22px;font-size:.78rem}
  #editor .titlebar button{width:21px}
 }
+
+:lang(en):is(.menu,#world,.window,#viewTools #hint,.cmds,.toolrow,#editor.big .workarea){direction:ltr}
+#exit{color:#93251e}
+#modalBody .actions{flex-wrap:wrap}
+#modalBody .actions button{min-width:110px}
+#modalBody .actions [aria-pressed=true]{background:#1747af;color:white;box-shadow:inset 2px 2px #101c49}
+#modalBody .saveNote{margin-top:14px;font-size:.94rem}
+#modalBody .welcome{text-align:center}
+.welcome img{width:68px;image-rendering:pixelated}
+dialog:has(.welcome)::backdrop{background:#153f82ed}
+@media(max-width:960px){
+ nav .menu{font-size:0;gap:0;width:35px;padding:0;box-shadow:var(--edge);border-color:#343443}
+}
+@media(max-width:425px){
+ nav{gap:4px}nav .menu,nav button.square{width:29px;height:31px}
+ .wordmark{font-size:.75rem}.wordmark img{width:22px;margin-right:4px}
+}
+@media(max-width:350px){.wordmark img,.wordmark span{display:none}nav{gap:3px}}
