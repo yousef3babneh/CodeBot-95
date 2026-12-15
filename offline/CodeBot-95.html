@@ -254,6 +254,14 @@ dialog:has(.welcome)::backdrop{background:#153f82ed}
  .wordmark{font-size:.75rem}.wordmark img{width:22px;margin-right:4px}
 }
 @media(max-width:350px){.wordmark img,.wordmark span{display:none}nav{gap:3px}}
+#backHome{display:grid;place-items:center;border:1px solid #343443;box-shadow:var(--edge);background:var(--silver)}
+#backHome:hover{filter:brightness(1.06)}
+#backHome:active{transform:translate(1px,1px)}
+@media(max-width:960px){#backHome{width:35px}}
+@media(max-width:800px){#backHome{width:33px;height:33px}}
+@media(max-width:425px){#backHome{width:29px;height:31px}#backHome i{width:18px;height:18px}}
+@media(max-width:390px){.toolbar:has(#backHome) .wordmark img{display:none}}
+@media(max-width:360px){.toolbar:has(#backHome) .wordmark span{display:none}.toolbar:has(#backHome){padding:0 6px}}
 </style>
 </head>
 <body>
@@ -261,6 +269,7 @@ dialog:has(.welcome)::backdrop{background:#153f82ed}
 <header class="toolbar">
   <div class="wordmark" dir="ltr"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyMiIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj4KPHBhdGggZmlsbD0iIzE1MTczNiIgZD0iTTEwIDBoNHY0aC0xdjJoN3YyaDJ2M2gydjdoLTJ2MmgtM3YySDV2LTJIMnYtMkgwdi03aDJWOGgyVjZoN1Y0aC0xeiIvPgo8cGF0aCBmaWxsPSIjZmZlMjdhIiBkPSJNMTEgMWgydjJoLTJ6TTUgN2gxNHYySDV6TTMgOWgydjlIM3oiLz4KPHBhdGggZmlsbD0iI2ZmOTAyNiIgZD0iTTUgOGgxNHYyaDJ2OGgtMnYySDV2LTJINFY5aDF6Ii8+CjxwYXRoIGZpbGw9IiNkODUyMTYiIGQ9Ik0xOSA5aDJ2OWgtMnpNNSAxOGgxNHYySDV6Ii8+CjxwYXRoIGZpbGw9IiMxNzE5MzEiIGQ9Ik02IDEwaDEydjFoMXY2SDV2LTZoMXoiLz4KPHBhdGggZmlsbD0iIzViZWFmYSIgZD0iTTggMTJoMnYzSDh6TTE0IDEyaDJ2M2gtMnoiLz4KPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik04IDEyaDJ2MUg4ek0xNCAxMmgydjFoLTJ6TTUgN2g3djFINXoiLz4KPHBhdGggZmlsbD0iIzk5OWViZSIgZD0iTTEgMTJoMXY1SDF6TTIyIDEyaDF2NWgtMXoiLz4KPC9zdmc+Cg==">CodeBot<span>95</span></div>
   <nav aria-label="أدوات اللعبة">
+    
     <button id="levels" class="menu"><i data-icon="map"></i>المراحل</button>
     <button id="help" class="menu"><i data-icon="book"></i>كيف تلعب؟</button>
     <button id="settings" class="menu"><i data-icon="settings"></i>الإعدادات</button>
@@ -737,6 +746,7 @@ const {Matrix4}=T;
 const {icon,fillIcons}=(()=>{
 const dark="#161937",blue="#3479f2",sun="#ffba12",red="#ff4731",green="#41cf5b",white="#fff",gray="#9399ae";
 const art={
+house:[[dark,"M7 0h2v1h1v1h1v1h1v1h1v1h1v1h1v1h1v2h-2v7H2V9H0V7h1V6h1V5h1V4h1V3h1V2h1V1h1z"],[white,"M4 7h8v7h-2v-4H6v4H4z"],[red,"M7 2h2v1h1v1h1v1h1v1h1v1h1v1H2V7h1V6h1V5h1V4h1V3h1z"]],
 exit:[[dark,"M1 1h9v4H8V3H3v10h5v-2h2v4H1zM10 3h2v2h2v2h2v2h-2v2h-2v2h-2v-3H5V6h5z"],[red,"M6 7h5V5h1v1h1v1h1v2h-1v1h-1v1h-1V9H6z"]],
 settings:[[dark,"M6 0h4v2h2V1h2v1h1v2h-1v2h2v4h-2v2h1v2h-1v1h-2v-1h-2v2H6v-2H4v1H2v-1H1v-2h1v-2H0V6h2V4H1V2h1V1h2v1h2z"],[gray,"M5 3h6v2h2v6h-2v2H5v-2H3V5h2z"],[dark,"M6 5h4v1h1v4h-1v1H6v-1H5V6h1z"],[white,"M7 7h2v2H7z"]],
 map:[[dark,"M0 3h2V2h2V1h3v1h3v1h2V2h2V1h2v12h-2v1h-2v1H9v-1H6v-1H4v1H2v1H0z"],[white,"M1 4h2V3h2v9H3v1H1zM11 4h2V3h2v9h-2v1h-2z"],["#ffdf87","M5 2h2v1h3v10H7v-1H5z"],[green,"M1 4h3v2H2v2H1zM7 10h3v3H7zM11 8h2V6h2v6h-2v1h-2z"],[red,"M5 6h2v1h1V6h2v1H9v2h1v1H8V9H7v1H5V9h1V7H5z"]],
@@ -1208,7 +1218,31 @@ function island(level,world,index){
   if(!safe(x,z)||!blocks.has(x+','+z))return
   seeded.add(x+','+z);fn(x+dx,z+dz,scale)
  }
- if(zone){
+ if(level.showcase){
+  plant(-2,1,oak,1.14,-.2,0)
+  plant(-3,0,fir,1.04)
+  plant(-1,-3,fir,.96)
+  plant(0,-3,fir,.64)
+  plant(-2,2,bush,1.17)
+  plant(3,-1,bush,.9)
+  plant(1,-2,bush,.82)
+  plant(-2,-2,bush,.87)
+  // Hanging vines and small grass blocks at the edge of the floating island.
+  for(const [x,z] of [[-1,3],[0,3],[3,0],[3,-1],[2,2],[1,3]]){
+   const dx=x>=2?1:0,dz=1-dx
+   for(let j=0;j<3;j++){
+    const offset=(j-1)*.26,count=3+Math.floor(r()*7)
+    for(let i=0;i<count;i++){
+     const size=.13+r()*.12
+     b(x+dx*.54+dz*offset,-.13-i*.235,z+dz*.54+dx*offset,size,.29,size,pick(['#246d39','#37922e','#54b535']))
+    }
+   }
+  }
+  for(const [x,y,z,s] of [[-4,.42,1.65,.63],[4.7,-.45,-.43,.59],[3.9,.36,-2.1,.33],[-3,-.75,2.5,.32]]){
+   b(x,y,z,s,s,s,'#98502f');b(x,y+s*.51,z,s*1.02,s*.35,s*1.02,'#7bcd30')
+   b(x,y-s*.56,z,s*.78,s*.28,s*.74,'#56435b')
+  }
+ }else if(zone){
   plant(-radius,-1,zone===2?fir:oak,.91)
   plant(-radius+1,-2,fir,.8);plant(0,-radius,zone===1?oak:fir,.82)
   plant(-1,-radius,fir,.55);plant(1,-radius,bush,.75)
@@ -1362,7 +1396,7 @@ function softRenderer(canvas){
 
 return {softRenderer}
 })();
-const {createScene}=(()=>{
+const {getRenderer,createScene}=(()=>{
 
 
 
@@ -1378,7 +1412,7 @@ function getRenderer(canvas){
  webgl.shadowMap.enabled=true;webgl.shadowMap.type=T.PCFShadowMap
  return webgl
 }
-function createScene(canvas) {
+function createScene(canvas,stage=document.querySelector('#stage')) {
  const renderer=getRenderer(canvas)
  const scene=new T.Scene(),cam=new T.OrthographicCamera(-5,5,4,-4,.01,80)
  const sun=new T.DirectionalLight(0xfff4df,2.53)
@@ -1390,7 +1424,8 @@ function createScene(canvas) {
  let yaw=HOME,target=HOME,elev=.581,desiredElev=elev,drag=null,board,bot,goal,coins,level,pose={x:0,z:0,d:0}
  let current=null,last=-1,turned=false,dirty=true,aspect=1,sparks=[],wins=false,winAt
  let botAngle=0,points=[],zoomLevel=1,desiredZoom=1,padTop=0,padBottom=0
- const stage=document.querySelector('#stage')
+ let visible=true
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting}).observe(canvas)
  function measure(){
   const a=board.children[0].geometry.attributes.position.array
   const cells=new Map()
@@ -1432,7 +1467,8 @@ function createScene(canvas) {
   const sh=stage.clientHeight
   if(!w||!h||!sh)return
   renderer.setSize(w,h,false);aspect=w/sh
-  padTop=2*stage.offsetTop/sh;padBottom=2*(h-stage.offsetTop-sh)/sh
+  const offset=stage===canvas?0:stage.offsetTop
+  padTop=2*offset/sh;padBottom=2*(h-offset-sh)/sh
   fit();dirty=true
  }
  const resize=new ResizeObserver(update);resize.observe(stage);resize.observe(canvas);update()
@@ -1477,7 +1513,7 @@ function createScene(canvas) {
  }
  function frame(time){
   requestAnimationFrame(frame)
-  if(!board||document.hidden)return
+  if(!board||document.hidden||(!visible&&!current))return
   const active=!!current||wins||Math.abs(yaw-target)>.0001||Math.abs(elev-desiredElev)>.0001||Math.abs(zoomLevel-desiredZoom)>.0001
   if(!active&&!dirty&&(reduced||time-last<(renderer.soft?80:31)))return
   const dt=Math.min(100,time-last);last=time;dirty=false
@@ -1550,7 +1586,7 @@ function createScene(canvas) {
  return {load,rotate,reset,animate,victory,collect,zoom}
 }
 
-return {createScene}
+return {getRenderer,createScene}
 })();
 (()=>{
 
@@ -1571,6 +1607,7 @@ prefs.langs??={}
 const english={
  "CodeBot 95 | مغامرة البرمجة": "CodeBot 95 | Coding Adventure",
  "أدوات اللعبة": "Game tools",
+ "الصفحة الرئيسية": "Home",
  "المراحل": "Levels",
  "كيف تلعب؟": "How to play",
  "الإعدادات": "Settings",
