@@ -5,7 +5,7 @@ const tau=Math.PI*2
 const delta=(to,from)=>Math.atan2(Math.sin(to-from),Math.cos(to-from))
 const ease=t=>t*t*(3-2*t)
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-function getRenderer(canvas){
+export function getRenderer(canvas){
  const context=canvas.getContext('webgl2',{antialias:true,alpha:true})
  if(!context)return softRenderer(canvas)
  const webgl=new T.WebGLRenderer({canvas,antialias:true,alpha:true,context})
@@ -13,7 +13,7 @@ function getRenderer(canvas){
  webgl.shadowMap.enabled=true;webgl.shadowMap.type=T.PCFShadowMap
  return webgl
 }
-export function createScene(canvas) {
+export function createScene(canvas,stage=document.querySelector('#stage')) {
  const renderer=getRenderer(canvas)
  const scene=new T.Scene(),cam=new T.OrthographicCamera(-5,5,4,-4,.01,80)
  const sun=new T.DirectionalLight(0xfff4df,2.53)
@@ -25,7 +25,8 @@ export function createScene(canvas) {
  let yaw=HOME,target=HOME,elev=.581,desiredElev=elev,drag=null,board,bot,goal,coins,level,pose={x:0,z:0,d:0}
  let current=null,last=-1,turned=false,dirty=true,aspect=1,sparks=[],wins=false,winAt
  let botAngle=0,points=[],zoomLevel=1,desiredZoom=1,padTop=0,padBottom=0
- const stage=document.querySelector('#stage')
+ let visible=true
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting}).observe(canvas)
  function measure(){
   const a=board.children[0].geometry.attributes.position.array
   const cells=new Map()
@@ -67,7 +68,8 @@ export function createScene(canvas) {
   const sh=stage.clientHeight
   if(!w||!h||!sh)return
   renderer.setSize(w,h,false);aspect=w/sh
-  padTop=2*stage.offsetTop/sh;padBottom=2*(h-stage.offsetTop-sh)/sh
+  const offset=stage===canvas?0:stage.offsetTop
+  padTop=2*offset/sh;padBottom=2*(h-offset-sh)/sh
   fit();dirty=true
  }
  const resize=new ResizeObserver(update);resize.observe(stage);resize.observe(canvas);update()
@@ -112,7 +114,7 @@ export function createScene(canvas) {
  }
  function frame(time){
   requestAnimationFrame(frame)
-  if(!board||document.hidden)return
+  if(!board||document.hidden||(!visible&&!current))return
   const active=!!current||wins||Math.abs(yaw-target)>.0001||Math.abs(elev-desiredElev)>.0001||Math.abs(zoomLevel-desiredZoom)>.0001
   if(!active&&!dirty&&(reduced||time-last<(renderer.soft?80:31)))return
   const dt=Math.min(100,time-last);last=time;dirty=false

@@ -155,7 +155,31 @@ export function island(level,world,index){
   if(!safe(x,z)||!blocks.has(x+','+z))return
   seeded.add(x+','+z);fn(x+dx,z+dz,scale)
  }
- if(zone){
+ if(level.showcase){
+  plant(-2,1,oak,1.14,-.2,0)
+  plant(-3,0,fir,1.04)
+  plant(-1,-3,fir,.96)
+  plant(0,-3,fir,.64)
+  plant(-2,2,bush,1.17)
+  plant(3,-1,bush,.9)
+  plant(1,-2,bush,.82)
+  plant(-2,-2,bush,.87)
+  // Hanging vines and small grass blocks at the edge of the floating island.
+  for(const [x,z] of [[-1,3],[0,3],[3,0],[3,-1],[2,2],[1,3]]){
+   const dx=x>=2?1:0,dz=1-dx
+   for(let j=0;j<3;j++){
+    const offset=(j-1)*.26,count=3+Math.floor(r()*7)
+    for(let i=0;i<count;i++){
+     const size=.13+r()*.12
+     b(x+dx*.54+dz*offset,-.13-i*.235,z+dz*.54+dx*offset,size,.29,size,pick(['#246d39','#37922e','#54b535']))
+    }
+   }
+  }
+  for(const [x,y,z,s] of [[-4,.42,1.65,.63],[4.7,-.45,-.43,.59],[3.9,.36,-2.1,.33],[-3,-.75,2.5,.32]]){
+   b(x,y,z,s,s,s,'#98502f');b(x,y+s*.51,z,s*1.02,s*.35,s*1.02,'#7bcd30')
+   b(x,y-s*.56,z,s*.78,s*.28,s*.74,'#56435b')
+  }
+ }else if(zone){
   plant(-radius,-1,zone===2?fir:oak,.91)
   plant(-radius+1,-2,fir,.8);plant(0,-radius,zone===1?oak:fir,.82)
   plant(-1,-radius,fir,.55);plant(1,-radius,bush,.75)
