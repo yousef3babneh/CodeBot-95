@@ -1,47 +1,51 @@
 # CodeBot 95
 
-لعبة برمجة عربية ثلاثية الأبعاد بطابع التسعينات. اكتب أوامر الروبوت لتجمع العملات وتصل إلى العلم في ٢٤ مرحلة موزعة على الجزيرة الخضراء وغابة الخريف وجزر الثلج.
+A Windows code editor with a 90s desktop interface, plus a browser game where you program a robot to collect coins and reach the flag.
 
-## اللعب بدون إنترنت
+[Download v1.0.0 for Windows x64](https://github.com/yousef3babneh/CodeBot-95/releases/download/v1.0.0/CodeBot-95-Setup-x64.exe) · [Release notes and SHA-256](https://github.com/yousef3babneh/CodeBot-95/releases/tag/v1.0.0)
 
-نزّل ملف [CodeBot-95.html](offline/CodeBot-95.html) وافتحه في المتصفح. يضم الملف اللعبة والخطوط ومحرّك العرض. يحفظ المتصفح التقدّم ومسودة كل مرحلة محليًا.
+![CodeBot 95 desktop workspace](assets/workbench-en.png)
 
-## كيف تلعب؟
+## Start coding
 
-1. اختر لغة الأوامر من شريط المحرّر.
-2. اكتب أمرًا في كل سطر أو استخدم الأزرار. الاتجاهات محسوبة من جهة الروبوت.
-3. اضغط **شغّل الكود** أو استخدم `Ctrl+Enter`. تبدأ كل محاولة من أول الطريق.
-4. اسحب لتدوير الجزيرة واستخدم زر **+** لتتبّع الروبوت عن قرب. اضغط زر المكعّب لاستعادة المشهد الكامل.
+The Windows installer is unsigned. Before running it, compare the hash below with the checksum on the release page.
 
-يدعم محرّك اللعبة أوامر الحركة وحلقات التكرار بصيغ CodeBot وPython وJavaScript وC++. يقتصر التنفيذ على تعليمات اللعبة.
-
-| الحركة | CodeBot | Python | JavaScript | C++ |
-| --- | --- | --- | --- | --- |
-| تقدّم خطوتين | `move(2)` | `bot.move(2)` | `bot.move(2);` | `bot->move(2);` |
-| استدر يسارًا | `turnLeft()` | `bot.turn_left()` | `bot.turnLeft();` | `bot->turnLeft();` |
-| استدر يمينًا | `turnRight()` | `bot.turn_right()` | `bot.turnRight();` | `bot->turnRight();` |
-| اقفز فوق خانة | `jump()` | `bot.jump()` | `bot.jump();` | `bot->jump();` |
-
-## التطوير
-
-شغّل خادم ملفات محليًا من مجلد المشروع، ثم افتح [اللعبة](http://127.0.0.1:8080/) في المتصفح. يمكن استخدام Python 3 لهذا الغرض.
-
-```sh
-python -m http.server 8080 --bind 127.0.0.1
+```powershell
+Get-FileHash .\CodeBot-95-Setup-x64.exe -Algorithm SHA256
 ```
 
-استخدم Node.js 22.12 أو أحدث لتشغيل الاختبارات وإعادة بناء ملف اللعب المستقل بعد تعديل المصدر. جميع المكتبات المطلوبة موجودة في المستودع.
+On first launch, open **Preview** to see the bundled Orbit project. Edit its files or use **Open folder** to switch to your own project. The desktop interface is in English and includes Monaco, a PowerShell terminal, project search and Git controls. Install Git and the runtimes your projects use separately.
 
-```sh
-node tools/check.mjs
-node tools/standalone.cjs
+| Shortcut | Action |
+| --- | --- |
+| Ctrl+O | Open a folder |
+| Ctrl+N | Create a file |
+| Ctrl+S | Save the current file |
+| Ctrl+Shift+S | Save all files |
+| Ctrl+Shift+F | Search the project |
+| Ctrl+\ | Split the editor |
+
+## Play the game
+
+Open `index.html` in a browser for the homepage and practice area, or open `game.html` to play all 24 levels across three worlds. Choose Arabic or English, then write robot commands using CodeBot, Python, JavaScript or C++ syntax. The game interprets a small set of commands in each language.
+
+For offline play, copy [CodeBot-95.html](offline/CodeBot-95.html) to your device and open it directly.
+
+## Work on the website
+
+Run `node tools/serve.cjs` from the repository root and visit [localhost](http://127.0.0.1:8080). After editing the game or homepage scripts, run `node tools/standalone.cjs` to regenerate the offline files.
+
+## Build the desktop app
+
+Use Windows x64, PowerShell 7.3 or newer, Node.js 22.12 or newer and npm. From the repository root, run the following commands.
+
+```powershell
+./studio/workbench/setup.ps1
+npm --prefix studio/workbench start
 ```
 
-تتحقق الاختبارات من حلول المراحل بالصيغ الأربع، وتحويل الحلقات، وجمع العملات، وبناء المجسّمات وطريقة العرض الاحتياطية.
+Run `./studio/build.ps1` to build the installer and checksum in `downloads/`.
 
-## الملفات
+## License
 
-- يضم [puzzles.js](puzzles.js) مسارات المراحل وقواعد الحركة، و[languages.js](languages.js) تحليل الأوامر وتحويلها.
-- تتوزع الرسوم بين [model.js](model.js) و[scene.js](scene.js) و[sky.js](sky.js) و[software.js](software.js).
-- تتكون الواجهة من [index.html](index.html) و[screen.css](screen.css) و[app.js](app.js) و[icons.js](icons.js).
-- يحتوي [assets](assets/) على مكتبة Three.js والخطوط وأيقونة الروبوت وملفات تراخيص المكتبة والخطوط.
+CodeBot 95 is available under the [MIT License](LICENSE). The bundled fonts and Three.js retain their own licenses in [assets](assets/).
