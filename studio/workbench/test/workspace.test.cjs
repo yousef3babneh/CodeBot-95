@@ -1,0 +1,52 @@
+const test=require('node:test')
+const assert=require('node:assert/strict')
+const {Workspace}=require('../workspace.cjs')
+const fs=require('node:fs/promises')
+const path=require('node:path')
+async function fixture(){
+ const dir=await fs.mkdtemp(path.resolve('../.cache/ws-'))
+ const ws=new Workspace(await fs.realpath(dir))
+ await ws.create({file:'src',folder:true})
+ await ws.create({file:'src/hello.js'})
+ return ws
+}
+test('workspace bounds',async()=>{
+ const ws=await fixture()
+ for(const file of ['../file','dir/../../file','C:\\test.txt','hello.js:secret','src/.git/index','/test','foo./ab','src//bad'])await assert.rejects(ws.resolve(file,true))
+ await assert.rejects(ws.create({file:'src/hello.js'}))
+})
+test('saving and detecting external modifications',async()=>{
+ const ws=await fixture(),initial=await ws.read('src/hello.js')
+ const ver=await ws.save({...initial,text:'مرحبا CodeBot'})
+ assert.equal((await ws.read(initial.file)).version,ver)
+ await assert.rejects(ws.save({...initial,text:'overwrite'}),/FILE_CHANGED/)
+ assert.equal((await ws.read(initial.file)).text,'مرحبا CodeBot')
+})
+test('search and rename',async()=>{
+ const ws=await fixture()
+ await ws.save({...await ws.read('src/hello.js'),text:'a\nExample'})
+ await ws.rename({from:'src/hello.js',to:'src/b.js'})
+ const matches=await ws.find({query:'exam'})
+ assert.equal(matches.length,1);assert.equal(matches[0].line,2);assert.equal(matches[0].file,'src/b.js')
+ assert.equal((await ws.list('src'))[0].name,'b.js')
+})
+test('UTF-8 BOM retained, binaries refused',async()=>{
+ const ws=await fixture()
+ await fs.writeFile(path.join(ws.root,'one.txt'),'\ufefffirst')
+ const d=await ws.read('one.txt')
+ await ws.save({...d,text:'second'})
+ assert.equal(await fs.readFile(path.join(ws.root,'one.txt'),'utf8'),'\ufeffsecond')
+ await fs.writeFile(path.join(ws.root,'bin'),Buffer.from([0,1]))
+ await assert.rejects(ws.read('bin'))
+})
+test('git diff, stage, unstage on a disposable repository',async()=>{
+ const ws=await fixture()
+ await ws.git({op:'init'})
+ const file='src/hello.js'
+ await ws.save({...await ws.read(file),text:'const value = 95'})
+ await ws.git({op:'stage',file})
+ assert.equal((await ws.git({op:'status'})).items[0].state,'A ')
+ assert.match(await ws.git({op:'diff',staged:true,file}),/const value/)
+ await ws.git({op:'unstage',file})
+ assert.equal((await ws.git({op:'status'})).items[0].state,'??')
+})
