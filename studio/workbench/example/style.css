@@ -1,0 +1,7 @@
+body { margin: 0; display: grid; place-items: center; height: 100vh;
+  color: #f2f5ff; background: #0c1630; font: 17px monospace; text-align: center; }
+p { color: #8facff; letter-spacing: .4em; }
+button { background: #17264c; font: bold 1em monospace; border: 2px solid;
+  padding: .8em 1em; margin: .5em; cursor: pointer; }
+button:hover { background: #334b81; }
+output { display: block; margin-top: 2em; color: #a9ebcd; }
