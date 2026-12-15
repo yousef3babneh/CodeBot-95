@@ -1,0 +1,33 @@
+{
+  "name": "codebot95",
+  "productName": "CodeBot 95",
+  "version": "1.0.0",
+  "private": true,
+  "author": "CodeBot 95",
+  "description": "CodeBot 95 desktop coding workspace",
+  "main": "main.cjs",
+  "scripts": {
+    "build": "tsc --noEmit && node build.cjs",
+    "test": "node --test test/*.test.cjs",
+    "start": "node launch.cjs",
+    "release": "node release.cjs"
+  },
+  "dependencies": {
+    "@lydell/node-pty": "1.2.0-beta.12"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.26",
+    "@types/react-dom": "18.3.7",
+    "@xterm/addon-fit": "0.10.0",
+    "@xterm/xterm": "5.5.0",
+    "electron": "44.9.1",
+    "electron-builder": "26.15.7",
+    "esbuild": "0.25.12",
+    "monaco-editor": "0.52.2",
+    "pixelarticons": "1.8.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "5.9.3"
+  },
+  "license": "MIT"
+}
