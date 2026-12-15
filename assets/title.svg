@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 87 16.8" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".68" stop-color="#fff"/>
+      <stop offset=".68" stop-color="#edf9ff"/><stop offset=".9" stop-color="#edf9ff"/>
+      <stop offset=".9" stop-color="#b3e5ff"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fff78d"/><stop offset=".1" stop-color="#fff78d"/>
+      <stop offset=".1" stop-color="#ffdc28"/><stop offset=".68" stop-color="#ffcf0b"/>
+      <stop offset=".68" stop-color="#ffb516"/><stop offset=".91" stop-color="#ffb516"/>
+      <stop offset=".91" stop-color="#ff9014"/>
+    </linearGradient>
+    <path id="word" fill-rule="evenodd" d="
+      M4 2H10V3H11V6H8V4H5V5H4.8V10H5V11H8V9H11V12H10V13H4V12H3V11H2V4H3V3H4Z
+      M13 5H19V6H20V12H19V13H13V12H12V6H13Z M15 7H17V11H15Z
+      M26 2H29V13H22V12H21V6H22V5H26Z M24 7H26V11H24Z
+      M31 5H37V6H38V10H33V11H38V12H37V13H31V12H30V6H31Z M33 7H35.5V8.2H33Z
+      M39 2H47V3H48V7H47V8H48V12H47V13H39Z M42 4H45V6.4H42Z M42 8.6H45V11H42Z
+      M50 5H56V6H57V12H56V13H50V12H49V6H50Z M52 7H54V11H52Z
+      M59 3H62V5H65V7.4H62V11H65V13H60V12H59V7.4H58V5H59Z"/>
+    <path id="digits" fill-rule="evenodd" d="
+      M69 2H75V3H76V12H75V13H68V10.6H73V9H69V8H68V3H69Z M71 4.3H73V6.7H71Z
+      M77 2H85V4.4H80V6H84V7H85V12H84V13H77V10.6H82V8.4H77Z"/>
+    <g id="title"><use xlink:href="#word"/><use xlink:href="#digits"/></g>
+  </defs>
+  <g fill="#101e40" stroke="#101e40" stroke-width="1.8">
+    <use xlink:href="#title" x=".55" y="2"/>
+    <use xlink:href="#title" x=".35" y="1"/>
+    <use xlink:href="#title"/>
+  </g>
+  <use xlink:href="#word" fill="#417aca" y="1"/>
+  <use xlink:href="#digits" fill="#cf500d" y="1"/>
+  <use xlink:href="#word" fill="url(#ice)"/>
+  <use xlink:href="#digits" fill="url(#gold)"/>
+</svg>
