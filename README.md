@@ -1,6 +1,10 @@
 # CodeBot 95
 
-A Windows code editor with a 90s desktop interface, plus a browser game where you program a robot to collect coins and reach the flag.
+[Visit the website](https://yousef3babneh.github.io/CodeBot-95/) · [Play the game](https://yousef3babneh.github.io/CodeBot-95/game.html) · [Get the offline game](https://yousef3babneh.github.io/CodeBot-95/#worlds)
+
+CodeBot 95 is a Windows code editor with a 90s desktop interface. The Arabic and English website lets you explore the editor, download the installer and try a coding puzzle in your browser.
+
+In the game, program a robot to collect three coins and reach the flag. Plan a route, run your commands and watch the robot move through 24 levels across three worlds. Play online or download a single HTML file for offline play.
 
 [Download v1.0.0 for Windows x64](https://github.com/yousef3babneh/CodeBot-95/releases/download/v1.0.0/CodeBot-95-Setup-x64.exe) · [Release notes and SHA-256](https://github.com/yousef3babneh/CodeBot-95/releases/tag/v1.0.0)
 
