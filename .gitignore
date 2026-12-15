@@ -5,3 +5,7 @@ node_modules/
 .env.*
 .openai/
 *.log
+studio/.cache/
+studio/workbench/dist/
+studio/workbench/release/
+/downloads/
