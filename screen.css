@@ -245,3 +245,11 @@ dialog:has(.welcome)::backdrop{background:#153f82ed}
  .wordmark{font-size:.75rem}.wordmark img{width:22px;margin-right:4px}
 }
 @media(max-width:350px){.wordmark img,.wordmark span{display:none}nav{gap:3px}}
+#backHome{display:grid;place-items:center;border:1px solid #343443;box-shadow:var(--edge);background:var(--silver)}
+#backHome:hover{filter:brightness(1.06)}
+#backHome:active{transform:translate(1px,1px)}
+@media(max-width:960px){#backHome{width:35px}}
+@media(max-width:800px){#backHome{width:33px;height:33px}}
+@media(max-width:425px){#backHome{width:29px;height:31px}#backHome i{width:18px;height:18px}}
+@media(max-width:390px){.toolbar:has(#backHome) .wordmark img{display:none}}
+@media(max-width:360px){.toolbar:has(#backHome) .wordmark span{display:none}.toolbar:has(#backHome){padding:0 6px}}

@@ -16,6 +16,7 @@ prefs.langs??={}
 const english={
  "CodeBot 95 | مغامرة البرمجة": "CodeBot 95 | Coding Adventure",
  "أدوات اللعبة": "Game tools",
+ "الصفحة الرئيسية": "Home",
  "المراحل": "Levels",
  "كيف تلعب؟": "How to play",
  "الإعدادات": "Settings",

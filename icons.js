@@ -1,5 +1,6 @@
 const dark="#161937",blue="#3479f2",sun="#ffba12",red="#ff4731",green="#41cf5b",white="#fff",gray="#9399ae";
 const art={
+house:[[dark,"M7 0h2v1h1v1h1v1h1v1h1v1h1v1h1v1h1v2h-2v7H2V9H0V7h1V6h1V5h1V4h1V3h1V2h1V1h1z"],[white,"M4 7h8v7h-2v-4H6v4H4z"],[red,"M7 2h2v1h1v1h1v1h1v1h1v1h1v1H2V7h1V6h1V5h1V4h1V3h1z"]],
 exit:[[dark,"M1 1h9v4H8V3H3v10h5v-2h2v4H1zM10 3h2v2h2v2h2v2h-2v2h-2v2h-2v-3H5V6h5z"],[red,"M6 7h5V5h1v1h1v1h1v2h-1v1h-1v1h-1V9H6z"]],
 settings:[[dark,"M6 0h4v2h2V1h2v1h1v2h-1v2h2v4h-2v2h1v2h-1v1h-2v-1h-2v2H6v-2H4v1H2v-1H1v-2h1v-2H0V6h2V4H1V2h1V1h2v1h2z"],[gray,"M5 3h6v2h2v6h-2v2H5v-2H3V5h2z"],[dark,"M6 5h4v1h1v4h-1v1H6v-1H5V6h1z"],[white,"M7 7h2v2H7z"]],
 map:[[dark,"M0 3h2V2h2V1h3v1h3v1h2V2h2V1h2v12h-2v1h-2v1H9v-1H6v-1H4v1H2v1H0z"],[white,"M1 4h2V3h2v9H3v1H1zM11 4h2V3h2v9h-2v1h-2z"],["#ffdf87","M5 2h2v1h3v10H7v-1H5z"],[green,"M1 4h3v2H2v2H1zM7 10h3v3H7zM11 8h2V6h2v6h-2v1h-2z"],[red,"M5 6h2v1h1V6h2v1H9v2h1v1H8V9H7v1H5V9h1V7H5z"]],

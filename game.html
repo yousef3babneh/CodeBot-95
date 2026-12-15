@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#55b2f8">
+<title>CodeBot 95 | مغامرة البرمجة</title>
+<meta name="description" content="برمج روبوتك خطوة بخطوة واجمع العملات على جزر ثلاثية الأبعاد بطابع التسعينات.">
+<link rel="icon" href="assets/bot.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="assets/vazirmatn-arabic-wght-normal.woff2" crossorigin>
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header class="toolbar">
+  <div class="wordmark" dir="ltr"><img alt="" src="assets/bot.svg">CodeBot<span>95</span></div>
+  <nav aria-label="أدوات اللعبة">
+    <a id="backHome" class="square" href="./index.html" title="الصفحة الرئيسية" aria-label="الصفحة الرئيسية"><i data-icon="house"></i></a>
+    <button id="levels" class="menu"><i data-icon="map"></i>المراحل</button>
+    <button id="help" class="menu"><i data-icon="book"></i>كيف تلعب؟</button>
+    <button id="settings" class="menu"><i data-icon="settings"></i>الإعدادات</button>
+    <span class="divider"></span>
+    <button id="sound" class="square" aria-label="كتم الصوت" title="كتم الصوت"><i data-icon="sound"></i></button>
+    <button id="full" class="square" aria-label="ملء الشاشة" title="ملء الشاشة"><i data-icon="full"></i></button>
+  </nav>
+</header>
+<main>
+<section id="world" aria-label="عالم اللعبة">
+  <div id="stage" aria-hidden="true"></div>
+  <canvas id="game" aria-label="جزيرة الروبوت ثلاثية الأبعاد. اسحب لتدوير المشهد"></canvas>
+  <div class="mission">
+    <div class="scoreline">
+      <div class="level"><i data-icon="flag"></i> <h1>المرحلة <b id="number" dir="ltr">01</b></h1></div>
+      <span class="scoresep"></span>
+      <div class="coins" dir="ltr" aria-live="polite"><i data-icon="coin"></i><span id="count">0/3</span></div>
+    </div>
+    <p id="task">اجمع العملات ووصل الروبوت إلى العلم</p>
+  </div>
+  <div id="viewTools">
+    <div class="camera" dir="ltr">
+      <button id="zoomOut" class="square zoom" aria-label="تصغير الجزيرة" title="تصغير الجزيرة">−</button>
+      <button id="orbitLeft" class="square" aria-label="تدوير المشهد لليسار" title="تدوير المشهد لليسار"><i data-icon="rotate"></i></button>
+      <button id="home" class="square" aria-label="الكاميرا الأصلية" title="الكاميرا الأصلية"><i data-icon="cube"></i></button>
+      <button id="orbitRight" class="square" aria-label="تدوير المشهد لليمين" title="تدوير المشهد لليمين"><i data-icon="rotate" class="flip"></i></button>
+      <button id="zoomIn" class="square zoom" aria-label="تكبير الجزيرة" title="تكبير الجزيرة">+</button>
+    </div>
+    <button id="hint"><i data-icon="bulb"></i>تلميح</button>
+  </div>
+  <div id="message" role="status" hidden><span></span><button title="إغلاق" aria-label="إغلاق التنبيه">×</button></div>
+</section>
+<section class="window" id="editor" aria-label="محرّر الكود">
+  <div class="titlebar" dir="ltr"><div><i data-icon="terminal"></i><span id="fileName">main.bot</span></div>
+  <label class="lang"><select id="lang" aria-label="لغة البرمجة" title="لغة البرمجة">
+   <option value="bot">CodeBot</option><option value="py">Python</option><option value="js">JavaScript</option><option value="cpp">C++</option>
+  </select></label>
+  <div>
+    <button id="small" aria-label="تصغير المحرّر" title="تصغير المحرّر"><i data-icon="mini"></i></button>
+    <button id="big" aria-label="تكبير المحرّر" title="تكبير المحرّر"><i data-icon="max"></i></button>
+  </div></div>
+  <div class="workarea">
+    <div id="field" dir="ltr">
+      <div id="paint" aria-hidden="true"></div>
+      <textarea id="code" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" wrap="off" aria-label="اكتب أوامر الروبوت هنا" dir="ltr" maxlength="8000"></textarea>
+    </div>
+    <div class="toolrow">
+      <h2>الأوامر</h2><span class="rule"></span>
+      <button id="repeat" class="square" title="كرّر آخر أمر" aria-label="كرّر آخر أمر">×2</button>
+      <button id="undo" class="square" title="تراجع" aria-label="تراجع"><i data-icon="undo"></i></button>
+      <button id="clear" class="square" title="مسح الكود" aria-label="مسح الكود"><i data-icon="trash"></i></button>
+    </div>
+    <div class="cmds">
+      <button data-cmd="move(1)"><i data-icon="move"></i>تقدّم</button>
+      <button data-cmd="jump()"><i data-icon="jump"></i>اقفز</button>
+      <button data-cmd="turnRight()"><i data-icon="right"></i>استدر يمينًا</button>
+      <button data-cmd="turnLeft()"><i data-icon="right" class="flip"></i>استدر يسارًا</button>
+    </div>
+    <div class="runrow">
+      <button id="run"><i data-icon="play"></i><span>شغّل الكود</span></button>
+      <button id="reset" title="أعد الروبوت للبداية" aria-label="أعد الروبوت للبداية"><i data-icon="reset"></i></button>
+    </div>
+  </div>
+</section>
+</main>
+<dialog class="window" aria-labelledby="modalTitle">
+  <div class="titlebar"><div><i data-icon="terminal"></i><span id="modalTitle"></span></div><button id="close" title="إغلاق" aria-label="إغلاق"><i data-icon="x"></i></button></div>
+  <div id="modalBody"></div>
+</dialog>
+<script defer data-page="app" src="boot.js"></script>
+</body>
+</html>
