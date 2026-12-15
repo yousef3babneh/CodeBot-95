@@ -1,88 +1,162 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#55b2f8">
-<title>CodeBot 95 | مغامرة البرمجة</title>
-<meta name="description" content="برمج روبوتك خطوة بخطوة واجمع العملات على جزر ثلاثية الأبعاد بطابع التسعينات.">
-<link rel="icon" href="assets/bot.svg" type="image/svg+xml">
-<link rel="preload" as="font" type="font/woff2" href="assets/vazirmatn-arabic-wght-normal.woff2" crossorigin>
-<link rel="stylesheet" href="screen.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#83ceff">
+  <title>CodeBot 95 | محرّر أكواد لسطح المكتب</title>
+  <meta name="description" content="حمّل محرّر CodeBot 95 على Windows. اكتب الكود وشغّله وعاين صفحاتك أو تعلّم البرمجة باللعب في المتصفح.">
+  <link rel="icon" href="assets/bot.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="assets/vazirmatn-arabic-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="home.css">
+  <script defer src="boot.js" data-page="home"></script>
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
-<header class="toolbar">
-  <div class="wordmark" dir="ltr"><img alt="" src="assets/bot.svg">CodeBot<span>95</span></div>
-  <nav aria-label="أدوات اللعبة">
-    <button id="levels" class="menu"><i data-icon="map"></i>المراحل</button>
-    <button id="help" class="menu"><i data-icon="book"></i>كيف تلعب؟</button>
-    <button id="settings" class="menu"><i data-icon="settings"></i>الإعدادات</button>
-    <span class="divider"></span>
-    <button id="sound" class="square" aria-label="كتم الصوت" title="كتم الصوت"><i data-icon="sound"></i></button>
-    <button id="full" class="square" aria-label="ملء الشاشة" title="ملء الشاشة"><i data-icon="full"></i></button>
-  </nav>
-</header>
-<main>
-<section id="world" aria-label="عالم اللعبة">
-  <div id="stage" aria-hidden="true"></div>
-  <canvas id="game" aria-label="جزيرة الروبوت ثلاثية الأبعاد. اسحب لتدوير المشهد"></canvas>
-  <div class="mission">
-    <div class="scoreline">
-      <div class="level"><i data-icon="flag"></i> <h1>المرحلة <b id="number" dir="ltr">01</b></h1></div>
-      <span class="scoresep"></span>
-      <div class="coins" dir="ltr" aria-live="polite"><i data-icon="coin"></i><span id="count">0/3</span></div>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="globe" viewBox="0 0 20 20">
+      <path fill="currentColor" fill-rule="evenodd" d="M6 0h8v2h3v2h2v3h1v6h-1v3h-2v2h-3v2H6v-2H3v-2H1v-3H0V7h1V4h2V2h3zM9 2h2v3h1v4H8V5h1zM7 3H5v2H3v2H2v2h4V5h1zM13 3h2v2h2v2h1v2h-4V5h-1zM9 18h2v-3h1v-4H8v4h1zM7 17H5v-2H3v-2H2v-2h4v4h1zM13 17h2v-2h2v-2h1v-2h-4v4h-1z"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 18 18">
+      <path fill="#101d39" d="M1 0h4v1h2v1h2v1h2v1h2v1h2v1h2v1h1v4h-1v1h-2v1h-2v1h-2v1H9v1H7v1H5v1H1z"/>
+      <path fill="white" d="M3 2h1v1h2v1h2v1h2v1h2v1h2v1h2v2h-2v1h-2v1h-2v1H8v1H6v1H4v1H3z"/>
+    </symbol>
+    <symbol id="down" viewBox="0 0 20 20">
+      <path fill="#101d39" d="M6 0h8v6h4v3h-2v2h-2v2h-2v2H8v-2H6v-2H4V9H2V6h4zM0 12h5v3h10v-3h5v8H0z"/>
+      <path fill="white" d="M8 2h4v6h3v1h-2v2h-2v2H9v-2H7V9H5V8h3zM1.5 13.5h2v3h13v-3h2v5h-17z"/>
+    </symbol>
+    <symbol id="chevron" viewBox="0 0 16 10"><path fill="currentColor" d="M0 0h4v2h2v2h4V2h2V0h4v4h-2v2h-2v2h-2v2H6V8H4V6H2V4H0z"/></symbol>
+    <symbol id="disk" viewBox="0 0 16 16">
+      <path fill="#142345" d="M0 0h13v1h1v1h1v1h1v13H0z"/><path fill="#536bde" d="M1 1h11v1h1v1h1v1h1v11H1z"/>
+      <path fill="#fffbdf" d="M3 1h9v5H3zM3 9h10v6H3z"/><path fill="#162345" d="M8 1h2v4H8zM5 10h6v1H5zM5 12h6v1H5z"/>
+    </symbol>
+  </svg>
+  <header class="mast">
+    <div class="bar wrap">
+      <a class="brand" href="#home" dir="ltr"><img src="assets/bot.svg" alt="">CodeBot<span>95</span></a>
+      <nav id="links" aria-label="التنقل الرئيسي" data-label="Main navigation">
+        <a href="#home" aria-current="location" data-en="Home">الرئيسية</a>
+        <a href="#about" data-en="Features">المزايا</a>
+        <a href="#worlds" data-en="Game">اللعبة</a>
+        <a href="#download" data-en="Download">التحميل</a>
+      </nav>
+      <div class="switches">
+        <button id="language" class="key" lang="en"><svg aria-hidden="true"><use href="#globe"/></svg><span>English</span></button>
+        <button id="menu" class="key" aria-controls="links" aria-expanded="false" aria-label="القائمة" data-label="Menu"><span></span></button>
+      </div>
     </div>
-    <p id="task">اجمع العملات ووصل الروبوت إلى العلم</p>
-  </div>
-  <div id="viewTools">
-    <div class="camera" dir="ltr">
-      <button id="zoomOut" class="square zoom" aria-label="تصغير الجزيرة" title="تصغير الجزيرة">−</button>
-      <button id="orbitLeft" class="square" aria-label="تدوير المشهد لليسار" title="تدوير المشهد لليسار"><i data-icon="rotate"></i></button>
-      <button id="home" class="square" aria-label="الكاميرا الأصلية" title="الكاميرا الأصلية"><i data-icon="cube"></i></button>
-      <button id="orbitRight" class="square" aria-label="تدوير المشهد لليمين" title="تدوير المشهد لليمين"><i data-icon="rotate" class="flip"></i></button>
-      <button id="zoomIn" class="square zoom" aria-label="تكبير الجزيرة" title="تكبير الجزيرة">+</button>
+  </header>
+  <main>
+    <section id="home" class="hero">
+      <canvas id="panorama" aria-hidden="true"></canvas>
+      <div class="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="hero-inner wrap">
+        <div class="intro">
+          <h1><img src="assets/title.svg" alt="CodeBot 95" width="822" height="159"></h1>
+          <h2 data-en="Your Windows code editor">محرّر أكوادك على Windows</h2>
+          <p data-en="Write, run and preview your code. Open two files side by side and keep your terminal close.">اكتب الكود وشغّله وعاين النتيجة. افتح ملفّين جنب بعض وخلي الطرفية قدامك.</p>
+          <div class="actions">
+            <a class="action green" href="https://github.com/yousef3babneh/CodeBot-95/releases/download/v1.0.0/CodeBot-95-Setup-x64.exe" download="CodeBot-95-Setup-x64.exe"><svg aria-hidden="true"><use href="#down"/></svg><span data-en="Download editor">تحميل المحرّر</span></a>
+            <a class="action blue" href="game.html"><svg aria-hidden="true"><use href="#play"/></svg><span data-en="Play now">العب الآن</span></a>
+          </div>
+          <div class="platform" dir="ltr"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 0H7V7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z"/></svg>Windows x64 <span>·</span> v1.0.0</div>
+        </div>
+        <div class="product">
+          <button id="inspect" aria-label="تكبير صورة المحرّر" data-label="Enlarge session screenshot">
+            <img class="desktop-image" width="1440" height="900" src="assets/workbench-en.png" alt="CodeBot 95">
+            <span aria-hidden="true">⛶</span>
+          </button>
+          <div class="diorama" aria-hidden="true"><canvas id="island"></canvas></div>
+          <i class="shine one"></i><i class="shine two"></i><i class="shine three"></i>
+        </div>
+      </div>
+      <a class="more" href="#about" aria-label="اكتشف المزايا" data-label="Explore features"><svg aria-hidden="true"><use href="#chevron"/></svg><svg aria-hidden="true"><use href="#chevron"/></svg></a>
+    </section>
+
+    <section id="about" class="panel">
+      <div class="wrap">
+        <h2 class="chapter" data-en="Inside CodeBot 95">داخل CodeBot 95</h2>
+        <p class="lead" data-en="Search your project, run commands in PowerShell and review your Git changes before committing.">ابحث داخل مشروعك، وشغّل الأوامر في PowerShell، وراجع تغييراتك في Git قبل تثبيتها.</p>
+        <ul class="features">
+          <li><i data-icon="book"></i><span data-en="Local projects">مشاريع محلية</span></li>
+          <li><i data-icon="terminal"></i><span data-en="Terminal">طرفية مدمجة</span></li>
+          <li><i data-icon="play"></i><span data-en="Run & preview">تشغيل ومعاينة</span></li>
+          <li><svg aria-hidden="true"><use href="#disk"/></svg><span data-en="Change review">مراجعة التغييرات</span></li>
+          <li><i data-icon="settings"></i><span data-en="Git integration">إدارة Git</span></li>
+          <li><i data-icon="book"></i><span data-en="Split editor">تقسيم المحرّر</span></li>
+        </ul>
+      </div>
+    </section>
+    <section id="worlds" class="panel">
+      <div class="wrap">
+        <h2 class="chapter" data-en="Learn to code by playing">تعلّم البرمجة باللعب</h2>
+        <p class="lead" data-en="Guide the robot through 24 levels in three worlds. Collect every coin and reach the flag, right in your browser.">وجّه الروبوت لجمع العملات والوصول إلى العَلَم في 24 مرحلة عبر ثلاثة عوالم. العب مباشرة في المتصفح.</p>
+        <div class="worlds">
+          <article><canvas aria-hidden="true"></canvas><h3 data-en="Green Island">الجزيرة الخضراء</h3><p data-en="Levels 01 – 08">المراحل 01 – 08</p></article>
+          <article><canvas aria-hidden="true"></canvas><h3 data-en="Autumn Forest">غابة الخريف</h3><p data-en="Levels 09 – 16">المراحل 09 – 16</p></article>
+          <article><canvas aria-hidden="true"></canvas><h3 data-en="Snow Islands">جزر الثلج</h3><p data-en="Levels 17 – 24">المراحل 17 – 24</p></article>
+        </div>
+        <div class="actions"><a class="action blue" href="game.html"><svg aria-hidden="true"><use href="#play"/></svg><span data-en="Play now">العب الآن</span></a><a class="action green" href="offline/CodeBot-95.html" download="CodeBot-95.html" data-game><svg aria-hidden="true"><use href="#down"/></svg><span data-en="Get the game">تحميل اللعبة</span></a></div>
+        <p id="filesize" dir="ltr">CodeBot-95.html</p>
+      </div>
+    </section>
+    <details id="how" class="panel">
+      <summary class="wrap" data-en="Try the first game level">جرّب المرحلة الأولى من اللعبة</summary>
+      <div class="wrap">
+        <p class="lead" data-en="Try the first level here. Run the example, then change a number or add a command on a new line.">جرّب المرحلة الأولى هنا. شغّل المثال، ثم غيّر عدد الخطوات أو أضف أمرًا في سطر جديد.</p>
+        <div class="demo">
+          <div class="demo-world">
+            <canvas id="practice" aria-label="المرحلة الأولى، اسحب لتدوير الجزيرة" data-label="Level one, drag to rotate the island"></canvas>
+            <output id="feedback" aria-live="polite"></output>
+          </div>
+          <div class="editor">
+            <div class="titlebar" dir="ltr"><i data-icon="terminal"></i><span id="file">main.bot</span>
+              <select id="syntax" aria-label="لغة الأوامر" data-label="Command language"><option value="bot">CodeBot</option><option value="py">Python</option><option value="js">JavaScript</option><option value="cpp">C++</option></select>
+            </div>
+            <textarea dir="ltr" id="program" spellcheck="false" maxlength="1600" autocapitalize="none" aria-label="أوامر الروبوت" data-label="Robot commands"></textarea>
+            <div class="pad" dir="ltr">
+              <button class="key" data-kind="F" aria-label="تقدّم" data-label="Move"><i data-icon="move"></i></button>
+              <button class="key" data-kind="L" aria-label="استدر يسارًا" data-label="Turn left"><i class="left" data-icon="right"></i></button>
+              <button class="key" data-kind="R" aria-label="استدر يمينًا" data-label="Turn right"><i data-icon="right"></i></button>
+              <button class="key" data-kind="J" aria-label="اقفز" data-label="Jump"><i data-icon="jump"></i></button>
+            </div>
+            <div class="controls">
+              <button id="try" class="action green"><svg aria-hidden="true"><use href="#play"/></svg><span data-en="Run code">شغّل الكود</span></button>
+              <button id="restore" class="key"><i data-icon="reset"></i><span data-en="Reset example">استعادة المثال</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+    <section id="download" class="panel">
+      <div class="wrap">
+        <svg class="disk" aria-hidden="true"><use href="#disk"/></svg>
+        <h2 class="chapter" data-en="Download CodeBot 95">تحميل CodeBot 95</h2>
+        <p class="lead" data-en="Download and open the installer on a 64-bit Windows PC.">نزّل المثبّت وافتحه على جهاز Windows بنظام 64 بت.</p>
+        <div class="actions"><a class="action green" href="https://github.com/yousef3babneh/CodeBot-95/releases/download/v1.0.0/CodeBot-95-Setup-x64.exe" download="CodeBot-95-Setup-x64.exe"><svg aria-hidden="true"><use href="#down"/></svg><span data-en="Download editor">تحميل المحرّر</span></a></div>
+        <p id="installerSize" dir="ltr">v1.0.0 · Windows x64 · EXE · 109.5 MiB</p>
+        <p class="signature"><span data-en="This installer is unsigned.">ملف التثبيت غير موقّع رقميًا.</span> <a href="https://github.com/yousef3babneh/CodeBot-95/releases/download/v1.0.0/CodeBot-95-Setup-x64.exe.sha256" download>SHA-256</a></p>
+      </div>
+    </section>
+    <section class="panel faq" id="faq">
+      <div class="wrap">
+        <h2 class="chapter" data-en="Common questions">الأسئلة الشائعة</h2>
+        <details><summary data-en="Can I use the editor in the browser?">هل يعمل المحرّر في المتصفح؟</summary><p data-en="CodeBot 95 is a Windows desktop app. You can play the educational game in your browser or download it separately.">يعمل CodeBot 95 على سطح مكتب Windows. تقدر تلعب اللعبة التعليمية في المتصفح أو تحمّلها بشكل مستقل.</p></details>
+        <details><summary data-en="What do I need to run my code?">ماذا أحتاج لتشغيل الكود؟</summary><p data-en="Install the tools your project uses, such as Node.js or Python, and run them in the integrated terminal.">ثبّت الأدوات اللي يحتاجها مشروعك، مثل Node.js أو Python، وشغّلها من الطرفية المدمجة.</p></details>
+        <details><summary data-en="Do I need coding experience for the game?">هل أحتاج إلى خبرة بالبرمجة للّعب؟</summary><p data-en="No. Use the command buttons to build a program one line at a time. The hint button shows your next step.">لا. استخدم أزرار الأوامر لكتابة برنامجك سطرًا بسطر، واضغط على تلميح لمعرفة الخطوة التالية.</p></details>
+        <details><summary data-en="Which languages can I try in the game?">ما اللغات التي أقدر أجرّبها في اللعبة؟</summary><p data-en="Write robot commands and loops in CodeBot, Python, JavaScript or C++ syntax. The game only runs these instructions.">يمكنك كتابة أوامر الروبوت وحلقات التكرار بصيغ CodeBot وPython وJavaScript وC++. يقتصر التنفيذ على تعليمات اللعبة.</p></details>
+        <details><summary data-en="Where is my progress saved?">أين يُحفظ تقدّمي؟</summary><p data-en="Your browser saves your progress and drafts locally when storage is available. The downloaded game has a separate save. The example here never changes your progress.">يحفظ المتصفح تقدّمك ومسوداتك محليًا عند توفر التخزين. للنسخة المنزّلة حفظ منفصل، وتجربة المثال هنا لا تغيّر تقدّمك.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#home" dir="ltr"><img src="assets/bot.svg" alt="">CodeBot<span>95</span></a>
+      <a href="game.html" data-en="Game">اللعبة</a>
+      <a href="#download" data-en="Get the editor">تحميل المحرّر</a>
+      <a href="#faq" data-en="FAQ">الأسئلة الشائعة</a>
+      <small dir="ltr">© 2026 CodeBot 95</small>
     </div>
-    <button id="hint"><i data-icon="bulb"></i>تلميح</button>
-  </div>
-  <div id="message" role="status" hidden><span></span><button title="إغلاق" aria-label="إغلاق التنبيه">×</button></div>
-</section>
-<section class="window" id="editor" aria-label="محرّر الكود">
-  <div class="titlebar" dir="ltr"><div><i data-icon="terminal"></i><span id="fileName">main.bot</span></div>
-  <label class="lang"><select id="lang" aria-label="لغة البرمجة" title="لغة البرمجة">
-   <option value="bot">CodeBot</option><option value="py">Python</option><option value="js">JavaScript</option><option value="cpp">C++</option>
-  </select></label>
-  <div>
-    <button id="small" aria-label="تصغير المحرّر" title="تصغير المحرّر"><i data-icon="mini"></i></button>
-    <button id="big" aria-label="تكبير المحرّر" title="تكبير المحرّر"><i data-icon="max"></i></button>
-  </div></div>
-  <div class="workarea">
-    <div id="field" dir="ltr">
-      <div id="paint" aria-hidden="true"></div>
-      <textarea id="code" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" wrap="off" aria-label="اكتب أوامر الروبوت هنا" dir="ltr" maxlength="8000"></textarea>
-    </div>
-    <div class="toolrow">
-      <h2>الأوامر</h2><span class="rule"></span>
-      <button id="repeat" class="square" title="كرّر آخر أمر" aria-label="كرّر آخر أمر">×2</button>
-      <button id="undo" class="square" title="تراجع" aria-label="تراجع"><i data-icon="undo"></i></button>
-      <button id="clear" class="square" title="مسح الكود" aria-label="مسح الكود"><i data-icon="trash"></i></button>
-    </div>
-    <div class="cmds">
-      <button data-cmd="move(1)"><i data-icon="move"></i>تقدّم</button>
-      <button data-cmd="jump()"><i data-icon="jump"></i>اقفز</button>
-      <button data-cmd="turnRight()"><i data-icon="right"></i>استدر يمينًا</button>
-      <button data-cmd="turnLeft()"><i data-icon="right" class="flip"></i>استدر يسارًا</button>
-    </div>
-    <div class="runrow">
-      <button id="run"><i data-icon="play"></i><span>شغّل الكود</span></button>
-      <button id="reset" title="أعد الروبوت للبداية" aria-label="أعد الروبوت للبداية"><i data-icon="reset"></i></button>
-    </div>
-  </div>
-</section>
-</main>
-<dialog class="window" aria-labelledby="modalTitle">
-  <div class="titlebar"><div><i data-icon="terminal"></i><span id="modalTitle"></span></div><button id="close" title="إغلاق" aria-label="إغلاق"><i data-icon="x"></i></button></div>
-  <div id="modalBody"></div>
-</dialog>
-<script type="module" src="app.js"></script>
+  </footer>
+  <dialog id="zoom"><button aria-label="إغلاق" data-label="Close">×</button><img class="desktop-image" src="assets/workbench-en.png" alt="CodeBot 95"></dialog>
 </body>
 </html>
